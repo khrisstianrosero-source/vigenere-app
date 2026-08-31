@@ -1,7 +1,7 @@
 {
-  "name": "Vigenère Cipher",
+  "name": "Vigenère Cipher - Christian Rosero",
   "short_name": "Vigenère",
-  "description": "Cifrado y descifrado Vigenère - Desarrollado por Christian Rosero",
+  "description": "Aplicación de cifrado y descifrado Vigenère desarrollada por Christian Rosero",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f4f9",
@@ -9,6 +9,7 @@
   "orientation": "portrait",
   "author": "Christian Rosero",
   "categories": ["education", "utilities"],
+  "lang": "es",
   "icons": [
     {
       "src": "icon-192.png",
@@ -22,5 +23,13 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png"
+    }
+  ],
+  "prefer_related_applications": false
 }
