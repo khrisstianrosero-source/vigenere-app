@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f4f4f9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="author" content="Christian Rosero">
+    <meta name="description" content="Traductor de Cifrado Vigenère - Desarrollado por Christian Rosero">
+    
+    <!-- Iconos para la app -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <title>Vigenère Cipher - Christian Rosero</title>
+    
+    <!-- Manifest para PWA -->
+    <link rel="manifest" href="manifest.json">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .autor {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .autor strong {
+            color: #2c3e50;
+        }
+        
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #2c3e50;
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 2px solid #dce1e8;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .botones {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 10px;
+            font-size: 14px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        button:active {
+            transform: scale(0.95);
+        }
+        
+        .cifrar {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .descifrar {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+        
+        .copiar {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+        }
+        
+        .pegar {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            color: #333;
+        }
+        
+        .borrar {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+        
+        button:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dce1e8;
+            color: #95a5a6;
+            font-size: 12px;
+        }
+        
+        .footer strong {
+            color: #2c3e50;
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                margin: 10px auto;
+                padding: 15px;
+            }
+            
+            button {
+                min-width: 70px;
+                font-size: 12px;
+                padding: 12px 8px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1a2e;
+                color: #e0e0e0;
+            }
+            
+            h2, .autor strong, label, .footer strong {
+                color: #e0e0e0;
+            }
+            
+            .autor, .footer {
+                color: #a0a0a0;
+            }
+            
+            textarea, input[type="text"] {
+                background-color: #2d2d44;
+                color: #e0e0e0;
+                border-color: #3d3d5c;
+            }
+            
+            textarea:focus, input[type="text"]:focus {
+                border-color: #3498db;
+            }
+            
+            .footer {
+                border-top-color: #3d3d5c;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🔐 Cifrado Vigenère</h2>
+    <div class="autor">Desarrollado por <strong>Christian Rosero</strong></div>
+
+    <label for="clave">🔑 Clave (Solo letras):</label>
+    <input type="text" id="clave" placeholder="Ejemplo: SECRETO">
+
+    <label for="mensaje">✏️ Mensaje:</label>
+    <textarea id="mensaje" placeholder="Escribe tu mensaje aquí..."></textarea>
+
+    <div class="botones">
+        <button class="cifrar" onclick="procesar(true)">🔒 Cifrar</button>
+        <button class="descifrar" onclick="procesar(false)">🔓 Descifrar</button>
+        <button class="borrar" onclick="borrarTodo()">🗑️ Borrar</button>
+    </div>
+
+    <label for="resultado">📋 Resultado:</label>
+    <textarea id="resultado" readonly placeholder="El resultado aparecerá aquí..."></textarea>
+
+    <div class="botones">
+        <button class="copiar" onclick="copiarAlPortapapeles()">📄 Copiar</button>
+        <button class="pegar" onclick="subirResultado()">⬆️ Pegar arriba</button>
+    </div>
+
+    <div class="footer">
+        <strong>Vigenère Cipher</strong> &copy; 2026 - Christian Rosero
+    </div>
+
+    <script>
+        function vigenere(texto, clave, cifrar) {
+            let resultado = "";
+            clave = clave.toUpperCase().replace(/[^A-Z]/g, '');
+            if (clave.length === 0) {
+                alert("⚠️ Por favor, introduce una clave válida (solo letras).");
+                return "";
+            }
+
+            let claveIndex = 0;
+            for (let i = 0; i < texto.length; i++) {
+                let char = texto[i];
+                if (char.match(/[a-z]/i)) {
+                    let code = texto.charCodeAt(i);
+                    let esMayuscula = (code >= 65 && code <= 90);
+                    let base = esMayuscula ? 65 : 97;
+                    
+                    let t = code - base;
+                    let k = clave.charCodeAt(claveIndex % clave.length) - 65;
+                    
+                    let nuevoCodigo;
+                    if (cifrar) {
+                        nuevoCodigo = (t + k) % 26;
+                    } else {
+                        nuevoCodigo = (t - k + 26) % 26;
+                    }
+                    
+                    resultado += String.fromCharCode(nuevoCodigo + base);
+                    claveIndex++;
+                } else {
+                    resultado += char;
+                }
+            }
+            return resultado;
+        }
+
+        function procesar(esCifrar) {
+            let texto = document.getElementById("mensaje").value;
+            let clave = document.getElementById("clave").value;
+            
+            if (texto.trim() === "") {
+                alert("⚠️ Por favor, escribe un mensaje para " + (esCifrar ? "cifrar" : "descifrar") + ".");
+                return;
+            }
+            
+            let res = vigenere(texto, clave, esCifrar);
+            document.getElementById("resultado").value = res;
+        }
+
+        function borrarTodo() {
+            if (confirm("¿Seguro que quieres borrar todo?")) {
+                document.getElementById("mensaje").value = "";
+                document.getElementById("resultado").value = "";
+                document.getElementById("clave").value = "";
+            }
+        }
+
+        function copiarAlPortapapeles() {
+            let resultadoText = document.getElementById("resultado");
+            if (resultadoText.value === "") {
+                alert("📭 No hay texto para copiar.");
+                return;
+            }
+            resultadoText.select();
+            navigator.clipboard.writeText(resultadoText.value).then(() => {
+                alert("📋 ¡Texto copiado al portapapeles!");
+            }).catch(() => {
+                document.execCommand('copy');
+                alert("📋 ¡Texto copiado al portapapeles!");
+            });
+        }
+
+        function subirResultado() {
+            let resultadoText = document.getElementById("resultado").value;
+            if (resultadoText === "") {
+                alert("📭 No hay texto en el resultado para mover.");
+                return;
+            }
+            document.getElementById("mensaje").value = resultadoText;
+            document.getElementById("resultado").value = "";
+        }
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('✅ Service Worker registrado'))
+                .catch(err => console.log('❌ Error SW:', err));
+        }
+    </script>
+
+</body>
+</html>
